@@ -12,8 +12,8 @@ const geometry = new THREE.BufferGeometry().setFromPoints([
 ]);
 const state = proxy({
   clicked: null,
-  urls: [1, 2, 3, 4, 5, 6, 7].map((u) => `/works/desktop/${u}-min.webp`),
-  openUrls: [1, 2, 3, 4, 5, 6, 7].map(
+  urls: [0, 1, 2, 3, 4, 5, 6, 7].map((u) => `/works/desktop/${u}-min.webp`),
+  openUrls: [0, 1, 2, 3, 4, 5, 6, 7].map(
     (u) => `/works/desktop/${u}_open-min.webp`
   ),
 });
@@ -180,8 +180,3 @@ export const Works = () => {
 };
 
 export default Works;
-
-
-
-
-
