@@ -36,15 +36,15 @@ export default function Home() {
           className="bg-white w-full text-black"
         >
           <div className="min-h-screen">
-            <div className=" px-20 py-10 w-full bg-white  flex-row  justify-between items-center inline-flex">
+            <div className=" px-6 md:px-20 py-10 w-full bg-white  flex-row  justify-between items-center inline-flex">
               <div className=" mr-2 md:mr-44">
-                <span className=" text-xl  md:text-3xl max-w-5xl lg:max-w-4xl leading-tight">
+                <h1 className=" text-xl  md:text-3xl max-w-5xl lg:max-w-4xl leading-tight">
                   <span style={{ fontWeight: "bold" }}>
-                    I am Daniel Oiteiro
+                    I’m Daniel Oiteiro,
                   </span>{" "}
-                  and I thrive in crafting seamless experiences that delight
-                  users and drive business growth.
-                </span>
+                  a lead product designer based in Brazil. I build mobile apps, maps and interactive experiences.{" "}
+                  <a href="#about" className="underline">Explore my work</a>
+                </h1>
               </div>
               <div className="basis-1/4"></div>
             </div>
@@ -62,9 +62,25 @@ export default function Home() {
               </video>
             </div>
           </div>
-          <div className="px-20 pb-12 text-4xl md:text-6xl leading-tight">
-            10+ years of UX expertise
-          </div>
+          <section id="about" className="px-6 md:px-20 pb-12" style={{scrollMarginTop:32}}>
+            <h2 className="text-4xl md:text-6xl leading-tight">Independent projects</h2>
+            <p className="mt-6 max-w-3xl text-xl leading-relaxed">I was Product Design Lead at PlayerData from October 2025 to August 2026. Before that, I designed products at Kora, IDnow, ryd and CoSpaces. I’ve worked remotely since 2019, first from Munich, then Portugal and now Brazil.</p>
+            <div className="grid gap-8 md:grid-cols-2 mt-10">
+              {[
+                ["voltpass", "VoltPass", "https://voltpass.pt/", "I built an app for EV drivers in Portugal to compare charging costs, including sessions that cross tariff periods."],
+                ["atlas", "Atlas of Life", "https://atlasoflife.app/", "I designed and built a daily history game. Two places and two dates give you six guesses to identify a person."],
+                ["eleicoes", "Que Brasil é Esse?", null, "I mapped Brazil’s 2026 election results across 5,570 municipalities and designed a way to compare voting patterns with census data."],
+                ["rastro", "Rastro", "https://rastro.design/", "I built a map editor that turns a GPS route into a custom print, from choosing a line color to preparing the file for production."],
+                ["despert", "despert.ai", "https://despert.ai/", "I create interactive experiences that respond to sound and movement. In one, a virtual corridor changes perspective as you move your head."],
+              ].map(([id, name, href, copy]) => (
+                <article key={id} id={id} className="border-t border-gray-300 pt-5">
+                  <h3 className="text-2xl font-bold">{href ? <a href={href} className="underline">{name}</a> : name}</h3>
+                  <p className="mt-3 text-lg leading-relaxed">{copy}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-10 text-xl">Available for remote product design and design engineering roles. <a className="underline" rel="me" href="https://www.linkedin.com/in/danieloiteiro/">LinkedIn</a> · <a className="underline" rel="me" href="https://github.com/DanielOuteiro">GitHub</a></p>
+          </section>
 
           <div className="hidden lg:block py-20 pt-40">
             <div
