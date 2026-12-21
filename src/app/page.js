@@ -15,6 +15,53 @@ import Blobity from "blobity";
 
 import PlausibleProvider from "next-plausible";
 
+function ProjectTitle({ id, name, href }) {
+  const [position, setPosition] = useState(null);
+  const hide = () => setPosition(null);
+  const show = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const width = Math.min(360, window.innerWidth - 32);
+    const height = Math.min(310, window.innerHeight * 0.42);
+    const beside = rect.right + 24 + width <= window.innerWidth - 16;
+    const left = beside ? rect.right + 24 : Math.max(16, Math.min(rect.left, window.innerWidth - width - 16));
+    const top = beside
+      ? Math.max(12, Math.min(rect.top + (rect.height - height) / 2, window.innerHeight - height - 12))
+      : rect.top > window.innerHeight / 2 ? rect.top - height - 12 : rect.bottom + 12;
+    setPosition({ left, top, width, height });
+  };
+  useEffect(() => {
+    if (!position) return;
+    const escape = (event) => { if (event.key === "Escape") setPosition(null); };
+    const clear = () => setPosition(null);
+    window.addEventListener("keydown", escape);
+    window.addEventListener("scroll", clear, true);
+    window.addEventListener("resize", clear);
+    return () => {
+      window.removeEventListener("keydown", escape);
+      window.removeEventListener("scroll", clear, true);
+      window.removeEventListener("resize", clear);
+    };
+  }, [position]);
+  const events = {
+    onPointerEnter: (event) => { if (event.pointerType !== "touch") show(event); },
+    onPointerLeave: hide,
+    onFocus: (event) => { if (event.currentTarget.matches(":focus-visible")) show(event); },
+    onBlur: hide,
+  };
+  return (
+    <h3 className="text-2xl font-bold">
+      {href ? <a {...events} href={href} className="underline">{name}</a> :
+        <button type="button" {...events} onClick={(event) => position ? hide() : show(event)} aria-expanded={!!position}>{name}</button>}
+      {position && (
+        <span aria-hidden="true" style={{ ...position, position: "fixed", zIndex: 1000, pointerEvents: "none", display: "flex", alignItems: "center" }}>
+          <img src={`/previews/${id}.webp`} alt="" decoding="async"
+            style={{ maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto", borderRadius: 12, boxShadow: "0 12px 40px #0003" }} />
+        </span>
+      )}
+    </h3>
+  );
+}
+
 function FeaturedGallery() {
   const host = React.useRef(null);
   const [desktop, setDesktop] = useState(null);
@@ -72,7 +119,7 @@ export default function Home() {
                   <span style={{ fontWeight: "bold" }}>
                     I’m Daniel Oiteiro,
                   </span>{" "}
-                  a lead product designer based in Brazil. I build mobile apps, maps and interactive experiences.{" "}
+                  a lead product designer based in Brazil. I bring together design, engineering and AI to build products from the ground up.{" "}
                   <a href="#featured-work" className="underline">Explore my work</a>
                 </h1>
               </div>
@@ -206,7 +253,7 @@ export default function Home() {
                 ["despert", "despert.ai", "https://despert.ai/", "I create interactive experiences that respond to sound and movement. In one, a virtual corridor changes perspective as you move your head."],
               ].map(([id, name, href, copy]) => (
                 <article key={id} id={id} className="border-t border-gray-300 pt-5">
-                  <h3 className="text-2xl font-bold">{href ? <a href={href} className="underline">{name}</a> : name}</h3>
+                  <ProjectTitle id={id} name={name} href={href} />
                   <p className="mt-3 text-lg leading-relaxed">{copy}</p>
                 </article>
               ))}
