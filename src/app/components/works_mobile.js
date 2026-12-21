@@ -1,9 +1,9 @@
 "use client";
 
 import * as THREE from "three";
-import { useRef, useState } from "react";
+import { Suspense, useDeferredValue, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Image, ScrollControls, Scroll, useScroll } from "@react-three/drei";
+import { Image, ScrollControls, Scroll, useScroll, useTexture } from "@react-three/drei";
 import { proxy, useSnapshot } from "valtio";
 
 const damp = THREE.MathUtils.damp;
@@ -60,7 +60,11 @@ function Item({ index, position, scale, c = new THREE.Color(), ...props }) {
       state.clicked = index; // Open the clicked image
     }
   };
-  const over = () => hover(true);
+  const over = () => {
+    hover(true);
+    useTexture.preload(openUrls[index]);
+  };
+  const imageUrl = useDeferredValue(clicked === index ? openUrls[index] : urls[index]);
   const out = () => hover(false);
   useFrame((state, delta) => {
     const y = scroll.curve(
@@ -115,7 +119,7 @@ function Item({ index, position, scale, c = new THREE.Color(), ...props }) {
       onClick={click}
       onPointerOver={over}
       onPointerOut={out}
-      url={clicked === index ? openUrls[index] : urls[index]}
+      url={imageUrl}
     />
   );
 }
@@ -132,9 +136,11 @@ function Items({ w = 1.5, gap = 0.35 }) {
     >
       <Minimap />
       <Scroll>
-        {
-          urls.map((url, i) => <Item key={i} index={i} position={[i * xW, 0, 0]} scale={[w, 4, 1]} url={url} />) /* prettier-ignore */
-        }
+        {urls.map((url, i) => (
+          <Suspense key={url} fallback={null}>
+            <Item index={i} position={[i * xW, 0, 0]} scale={[w, 4, 1]} url={url} />
+          </Suspense>
+        ))}
       </Scroll>
     </ScrollControls>
   );

@@ -1,7 +1,7 @@
 import * as THREE from "three";
-import { useRef, useState, useEffect } from "react";
+import { Suspense, useDeferredValue, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Image, ScrollControls, Scroll, useScroll } from "@react-three/drei";
+import { Image, ScrollControls, Scroll, useScroll, useTexture } from "@react-three/drei";
 import { proxy, useSnapshot } from "valtio";
 
 const damp = THREE.MathUtils.damp;
@@ -58,7 +58,11 @@ function Item({ index, position, scale, c = new THREE.Color(), ...props }) {
       state.clicked = index; // Open the clicked image
     }
   };
-  const over = () => hover(true);
+  const over = () => {
+    hover(true);
+    useTexture.preload(openUrls[index]);
+  };
+  const imageUrl = useDeferredValue(clicked === index ? openUrls[index] : urls[index]);
   const out = () => hover(false);
   useFrame((state, delta) => {
     const y = scroll.curve(
@@ -113,7 +117,7 @@ function Item({ index, position, scale, c = new THREE.Color(), ...props }) {
       onClick={click}
       onPointerOver={over}
       onPointerOut={out}
-      url={clicked === index ? openUrls[index] : urls[index]}
+      url={imageUrl}
     />
   );
 }
@@ -130,51 +134,24 @@ function Items({ w = 1.5, gap = 0.35 }) {
     >
       <Minimap />
       <Scroll>
-        {
-          urls.map((url, i) => <Item key={i} index={i} position={[i * xW, 0, 0]} scale={[w, 4, 1]} url={url} />) /* prettier-ignore */
-        }
+        {urls.map((url, i) => (
+          <Suspense key={url} fallback={null}>
+            <Item index={i} position={[i * xW, 0, 0]} scale={[w, 4, 1]} url={url} />
+          </Suspense>
+        ))}
       </Scroll>
     </ScrollControls>
   );
 }
 
 export const Works = () => {
-  const [imagesLoaded, setImagesLoaded] = useState(false);
-
-  useEffect(() => {
-    // Preload the _open-min.jpg images
-    const preloadImages = async () => {
-      const imagePromises = state.openUrls.map((url) => {
-        return new Promise((resolve, reject) => {
-          const image = new window.Image(); // Create a new HTML Image element
-          image.src = url;
-          image.onload = () => {
-            resolve();
-          };
-          image.onerror = (error) => {
-            reject(error);
-          };
-        });
-      });
-
-      try {
-        await Promise.all(imagePromises);
-        setImagesLoaded(true);
-      } catch (error) {
-        console.error("Error preloading images:", error);
-      }
-    };
-
-    preloadImages();
-  }, []);
-
   return (
     <Canvas
       style={{ height: "100vh" }}
       gl={{ antialias: true, toneMapping: THREE.NoToneMapping }}
       onPointerMissed={() => (state.clicked = null)}
     >
-      {imagesLoaded && <Items />}
+      <Items />
     </Canvas>
   );
 };

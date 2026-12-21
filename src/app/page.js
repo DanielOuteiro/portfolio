@@ -15,6 +15,36 @@ import Blobity from "blobity";
 
 import PlausibleProvider from "next-plausible";
 
+function FeaturedGallery() {
+  const host = React.useRef(null);
+  const [desktop, setDesktop] = useState(null);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const show = () => setDesktop(media.matches);
+    let observer;
+    const start = () => {
+      observer?.disconnect();
+      show();
+      media.addEventListener("change", show);
+    };
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) start();
+      }, { rootMargin: "900px 0px" });
+      observer.observe(host.current);
+    } else start();
+    return () => {
+      observer?.disconnect();
+      media.removeEventListener("change", show);
+    };
+  }, []);
+  return (
+    <div ref={host} className="w-full -mt-16 md:mt-0 min-h-screen scroll-smooth md:self-center">
+      {desktop !== null && (desktop ? <Works /> : <WorksMobile />)}
+    </div>
+  );
+}
+
 export default function Home() {
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -160,12 +190,7 @@ export default function Home() {
             <h2 id="featured-work" className="text-4xl md:text-6xl leading-tight" style={{scrollMarginTop:32}}>Featured Work</h2>
             <p className="mt-6 max-w-3xl text-xl leading-relaxed">I was Product Design Lead at PlayerData from October 2025 to August 2026. Before that, I designed products at Kora, IDnow, ryd and CoSpaces. I’ve worked remotely since 2019, first from Munich, then Portugal and now Brazil.</p>
           </div>
-          <div className="hidden md:block min-h-screen scroll-smooth self-center">
-            <Works />
-          </div>
-          <div className="md:hidden -mt-16 md:mt-0 min-h-screen scroll-smooth">
-            <WorksMobile />
-          </div>
+          <FeaturedGallery />
           <section id="about" className="px-6 md:px-20 pb-12" style={{scrollMarginTop:32}}>
             <h2 className="text-4xl md:text-6xl leading-tight">Independent projects</h2>
             <div className="grid gap-8 md:grid-cols-2 mt-10">
