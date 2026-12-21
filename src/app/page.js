@@ -65,7 +65,7 @@ export default function Home() {
         <NextUIProvider
           className="bg-white w-full text-black"
         >
-          <div className="min-h-screen">
+          <section className="min-h-screen" style={{ minHeight: "100vh" }}>
             <div className=" px-6 md:px-20 py-10 w-full bg-white  flex-row  justify-between items-center inline-flex">
               <div className=" mr-2 md:mr-44">
                 <h1 className=" text-xl  md:text-3xl max-w-5xl lg:max-w-4xl leading-tight">
@@ -91,107 +91,111 @@ export default function Home() {
                 <source src="./videos/hello.mp4" type="video/mp4" />
               </video>
             </div>
-          </div>
+          </section>
 
-          <div className="hidden lg:block py-20 pt-40">
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
+          <section style={{ minHeight: "100vh" }}>
+            <div className="hidden lg:block">
               <div
                 style={{
-                  width: "100vw",
-                  height: "50vh",
                   display: "flex",
+                  flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
                 }}
               >
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  style={{ width: "100vw", height: "80vh" }}
+                <div
+                  style={{
+                    width: "100vw",
+                    minHeight: "100vh",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
                 >
-                  <source src="./videos/history_lg.mp4" type="video/mp4" />
-                </video>
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    style={{ width: "100vw", height: "80vh" }}
+                  >
+                    <source src="./videos/history_lg.mp4" type="video/mp4" />
+                  </video>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="hidden lg:hidden md:block py-20">
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
+            <div className="hidden lg:hidden md:block">
               <div
                 style={{
-                  width: "100vw",
-                  height: "50vh",
                   display: "flex",
+                  flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
                 }}
               >
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  style={{ width: "100vw", height: "60vh" }}
+                <div
+                  style={{
+                    width: "100vw",
+                    minHeight: "100vh",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
                 >
-                  <source src="./videos/history_md.mp4" type="video/mp4" />
-                </video>
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    style={{ width: "100vw", height: "60vh" }}
+                  >
+                    <source src="./videos/history_md.mp4" type="video/mp4" />
+                  </video>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="md:hidden py-20 pt-40">
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
+            <div className="md:hidden">
               <div
                 style={{
-                  width: "100vw",
-                  height: "50vh",
                   display: "flex",
+                  flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
                 }}
               >
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  style={{ width: "100vw", height: "100vh" }}
+                <div
+                  style={{
+                    width: "100vw",
+                    minHeight: "100vh",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
                 >
-                  <source src="./videos/history_sm.mp4" type="video/mp4" />
-                </video>
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    style={{ width: "100vw", height: "100vh" }}
+                  >
+                    <source src="./videos/history_sm.mp4" type="video/mp4" />
+                  </video>
+                </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div className="px-6 md:px-20 pt-44">
-            <h2 id="featured-work" className="text-4xl md:text-6xl leading-tight" style={{scrollMarginTop:32}}>Featured Work</h2>
-            <p className="mt-6 max-w-3xl text-xl leading-relaxed">I was Product Design Lead at PlayerData from October 2025 to August 2026. Before that, I designed products at Kora, IDnow, ryd and CoSpaces. I’ve worked remotely since 2019, first from Munich, then Portugal and now Brazil.</p>
-          </div>
-          <FeaturedGallery />
-          <section id="about" className="px-6 md:px-20 pb-12" style={{scrollMarginTop:32}}>
+          <section style={{ minHeight: "100vh" }} aria-labelledby="featured-work">
+            <div className="px-6 md:px-20 pt-44">
+              <h2 id="featured-work" className="text-4xl md:text-6xl leading-tight" style={{scrollMarginTop:32}}>Featured Work</h2>
+              <p className="mt-6 max-w-3xl text-xl leading-relaxed">I was Product Design Lead at PlayerData from October 2025 to August 2026. Before that, I designed products at Kora, IDnow, ryd and CoSpaces. I’ve worked remotely since 2019, first from Munich, then Portugal and now Brazil.</p>
+            </div>
+            <FeaturedGallery />
+          </section>
+          <section id="about" className="px-6 md:px-20 py-12 flex flex-col justify-center" style={{scrollMarginTop:32, minHeight:"100vh"}}>
             <h2 className="text-4xl md:text-6xl leading-tight">Independent projects</h2>
             <div className="grid gap-8 md:grid-cols-2 mt-10">
               {[
@@ -209,44 +213,48 @@ export default function Home() {
             </div>
             <p className="mt-10 text-xl">Available for remote product design and design engineering roles. <a className="underline" rel="me" href="https://www.linkedin.com/in/danieloiteiro/">LinkedIn</a> · <a className="underline" rel="me" href="https://github.com/DanielOuteiro">GitHub</a></p>
           </section>
-          <div className="px-20 pt-44 text-4xl md:text-6xl leading-tight	">
-            Fusing tools and ideas
-          </div>
-          <div
-            className="hidden md:block"
-            style={{ width: "100vw", height: "100vh" }}
-          >
-            <Balls />
-          </div>
-          <div className="md:hidden">
-            <video autoPlay muted playsInline>
-              <source src="./videos/balls.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div className="px-20 pt-44 text-4xl md:text-6xl leading-none">
-            <div className="flex flex-col">
-              <div>Have an idea?</div>
-              <div>
-                <span style={{ fontWeight: "bold" }}>Let’s chat about it</span>
+          <section style={{ minHeight: "100vh" }}>
+            <div className="px-20 pt-44 text-4xl md:text-6xl leading-tight	">
+              Fusing tools and ideas
+            </div>
+            <div
+              className="hidden md:block"
+              style={{ width: "100vw", height: "100vh" }}
+            >
+              <Balls />
+            </div>
+            <div className="md:hidden">
+              <video autoPlay muted playsInline>
+                <source src="./videos/balls.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </section>
+          <section style={{ minHeight: "100vh" }}>
+            <div className="px-20 pt-44 text-4xl md:text-6xl leading-none">
+              <div className="flex flex-col">
+                <div>Have an idea?</div>
+                <div>
+                  <span style={{ fontWeight: "bold" }}>Let’s chat about it</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="md:pb-0">
-            <ContactForm />
-          </div>
-          <div className="md:block hidden max-w-screen md:pb-0">
-            <Spline scene="https://prod.spline.design/3fIun2Ia365Y7UtH/scene.splinecode" />
-          </div>
-          <div className="px-20 text-4xl md:text-sm pt-64 md:pt-0 leading-none">
-            <Card shadow="none">
-              <CardBody>
-                <p className="text-large">
-                  {" "}
-                  Concept, design and code by Daniel Oiteiro.
-                </p>
-              </CardBody>
-            </Card>
-          </div>
+            <div className="md:pb-0">
+              <ContactForm />
+            </div>
+            <div className="md:block hidden max-w-screen md:pb-0">
+              <Spline scene="https://prod.spline.design/3fIun2Ia365Y7UtH/scene.splinecode" />
+            </div>
+            <div className="px-20 text-4xl md:text-sm pt-64 md:pt-0 leading-none">
+              <Card shadow="none">
+                <CardBody>
+                  <p className="text-large">
+                    {" "}
+                    Concept, design and code by Daniel Oiteiro.
+                  </p>
+                </CardBody>
+              </Card>
+            </div>
+          </section>
         </NextUIProvider>
       </PlausibleProvider>
     </>
